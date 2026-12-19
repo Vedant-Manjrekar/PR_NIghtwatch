@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment
+.env
+.env*.local
+
+# SQLite database files
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Testing & coverage
+coverage/
+
+# OS / misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
