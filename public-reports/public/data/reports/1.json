@@ -1,0 +1,151 @@
+{
+  "id": 1,
+  "reportDate": "2026-12-22",
+  "timezone": "Asia/Calcutta",
+  "periodStart": "2026-12-21T18:30:00.000Z",
+  "periodEnd": "2026-12-22T18:30:00.000Z",
+  "generatedAt": "2026-12-23T07:53:28.859Z",
+  "generationSource": "manual",
+  "exportedAt": "2026-12-23T20:12:09.037Z",
+  "repository": {
+    "owner": "Vedant-Manjrekar",
+    "repo": "Task_Flow_API"
+  },
+  "summary": {
+    "version": 1,
+    "repository": {
+      "owner": "Vedant-Manjrekar",
+      "repo": "Task_Flow_API"
+    },
+    "activity": {
+      "prsTracked": 4,
+      "prsWithMonitoringActivity": 1,
+      "newPrsDetected": 1,
+      "newFailuresDetected": 1,
+      "prsInvestigated": 1,
+      "fixesProposed": 1
+    },
+    "repairOutcomes": {
+      "fixesVerified": 1,
+      "fixesFailedVerification": 0,
+      "fixesInconclusive": 0,
+      "approvalsRequested": 1,
+      "fixesAwaitingApproval": 1,
+      "fixesPushed": 0,
+      "pushesRejected": 0,
+      "pushesFailed": 0,
+      "failedWorkflows": 1,
+      "interruptedWorkflows": 0
+    },
+    "humanIntervention": {
+      "approvalsRequested": 1,
+      "approvalsGranted": 4,
+      "approvalsRejected": 0,
+      "waitingForHumanDecision": 1,
+      "decisions": [
+        {
+          "approvalRecordId": 26,
+          "omegaRunId": "workflow_run_a8e9f641-ab2a-4daf-8c0f-4925e4f5d081",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-22T16:44:32.046Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 25,
+          "omegaRunId": "workflow_run_1a308e3c-8581-42aa-92bd-5e58ed8b8616",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-22T16:44:01.008Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 24,
+          "omegaRunId": "workflow_run_fac83180-8971-43d2-aa01-4b67cd51e7c6",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-22T16:43:53.214Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 23,
+          "omegaRunId": "workflow_run_626cc821-c55a-4cd6-9436-1ab319648e55",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-22T15:30:59.830Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        }
+      ],
+      "pendingNow": [
+        {
+          "omegaRunId": "workflow_run_cdd24baf-c4d3-4317-856f-7a34a93b5d6d",
+          "prNumber": 4,
+          "prTitle": "refactor: streamline field presence checks in updateTask",
+          "waitingSince": "2026-12-22T07:21:10.671Z",
+          "verificationOverallStatus": "passed"
+        }
+      ]
+    },
+    "reliability": {
+      "runnerJobsCreated": 1,
+      "runnerJobsSucceeded": 1,
+      "runnerJobsFailed": 0,
+      "runnerJobsExhausted": 0,
+      "runnerJobRetries": 1,
+      "runnerAvailability": null,
+      "recoveryEvents": {
+        "workflowInterrupted": 0,
+        "markedStale": 0,
+        "workflowResumed": 0
+      },
+      "monitoringRunFailures": 0,
+      "lastSystemError": null
+    },
+    "highlights": {
+      "pushedFixes": [],
+      "failedVerifications": [],
+      "failedWorkflows": [
+        {
+          "omegaRunId": "workflow_run_ad2cc28b-04d8-4368-b11a-01865a4b727c",
+          "prNumber": 4,
+          "prTitle": "refactor: streamline field presence checks in updateTask",
+          "lastErrorCode": null,
+          "lastErrorMessage": "HTTP request to http://localhost:3000/api/agents/pr-monitor/run failed: fetch failed",
+          "settledAt": "2026-12-22T07:14:23.606Z"
+        }
+      ]
+    }
+  },
+  "qualityGate": {
+    "totalChecks": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "other": 0,
+    "checks": []
+  }
+}

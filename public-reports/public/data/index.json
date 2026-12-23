@@ -1,0 +1,215 @@
+{
+  "exportedAt": "2026-12-23T20:12:09.037Z",
+  "latestReportDate": "2026-12-23",
+  "latestReportId": 15,
+  "reports": [
+    {
+      "id": 15,
+      "reportDate": "2026-12-23",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-22T18:30:00.000Z",
+      "periodEnd": "2026-12-23T18:30:00.000Z",
+      "generatedAt": "2026-12-23T18:31:12.133Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 6,
+        "issuesDetected": 2,
+        "fixesAttempted": 2,
+        "fixesVerified": 2,
+        "fixesPushed": 3,
+        "pendingApprovals": 0,
+        "workflowFailures": 8,
+        "interruptedWorkflows": 3,
+        "qualityGatePassed": 5,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 5
+      }
+    },
+    {
+      "id": 1,
+      "reportDate": "2026-12-22",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-21T18:30:00.000Z",
+      "periodEnd": "2026-12-22T18:30:00.000Z",
+      "generatedAt": "2026-12-23T07:53:28.859Z",
+      "generationSource": "manual",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 1,
+        "issuesDetected": 1,
+        "fixesAttempted": 1,
+        "fixesVerified": 1,
+        "fixesPushed": 0,
+        "pendingApprovals": 1,
+        "workflowFailures": 1,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 0,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 0
+      }
+    },
+    {
+      "id": 12,
+      "reportDate": "2026-12-21",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-20T18:30:00.000Z",
+      "periodEnd": "2026-12-21T18:30:00.000Z",
+      "generatedAt": "2026-12-23T15:05:35.217Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 0,
+        "issuesDetected": 0,
+        "fixesAttempted": 0,
+        "fixesVerified": 0,
+        "fixesPushed": 0,
+        "pendingApprovals": 3,
+        "workflowFailures": 0,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 0,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 0
+      }
+    },
+    {
+      "id": 11,
+      "reportDate": "2026-12-20",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-19T18:30:00.000Z",
+      "periodEnd": "2026-12-20T18:30:00.000Z",
+      "generatedAt": "2026-12-23T15:05:35.217Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 0,
+        "issuesDetected": 0,
+        "fixesAttempted": 3,
+        "fixesVerified": 6,
+        "fixesPushed": 3,
+        "pendingApprovals": 3,
+        "workflowFailures": 0,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 3,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 3
+      }
+    },
+    {
+      "id": 10,
+      "reportDate": "2026-12-19",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-18T18:30:00.000Z",
+      "periodEnd": "2026-12-19T18:30:00.000Z",
+      "generatedAt": "2026-12-23T15:05:35.217Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 3,
+        "issuesDetected": 2,
+        "fixesAttempted": 3,
+        "fixesVerified": 4,
+        "fixesPushed": 0,
+        "pendingApprovals": 3,
+        "workflowFailures": 0,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 0,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 0
+      }
+    },
+    {
+      "id": 9,
+      "reportDate": "2026-12-18",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-17T18:30:00.000Z",
+      "periodEnd": "2026-12-18T18:30:00.000Z",
+      "generatedAt": "2026-12-23T15:05:35.217Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 0,
+        "issuesDetected": 0,
+        "fixesAttempted": 0,
+        "fixesVerified": 0,
+        "fixesPushed": 0,
+        "pendingApprovals": 3,
+        "workflowFailures": 0,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 0,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 0
+      }
+    },
+    {
+      "id": 8,
+      "reportDate": "2026-12-17",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-16T18:30:00.000Z",
+      "periodEnd": "2026-12-17T18:30:00.000Z",
+      "generatedAt": "2026-12-23T15:05:35.217Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 0,
+        "issuesDetected": 0,
+        "fixesAttempted": 0,
+        "fixesVerified": 0,
+        "fixesPushed": 0,
+        "pendingApprovals": 3,
+        "workflowFailures": 0,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 0,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 0
+      }
+    },
+    {
+      "id": 7,
+      "reportDate": "2026-12-16",
+      "timezone": "Asia/Calcutta",
+      "periodStart": "2026-12-15T18:30:00.000Z",
+      "periodEnd": "2026-12-16T18:30:00.000Z",
+      "generatedAt": "2026-12-23T15:05:35.217Z",
+      "generationSource": "runner",
+      "repository": {
+        "owner": "Vedant-Manjrekar",
+        "repo": "Task_Flow_API"
+      },
+      "metrics": {
+        "prsMonitored": 0,
+        "issuesDetected": 0,
+        "fixesAttempted": 0,
+        "fixesVerified": 0,
+        "fixesPushed": 0,
+        "pendingApprovals": 3,
+        "workflowFailures": 0,
+        "interruptedWorkflows": 0,
+        "qualityGatePassed": 0,
+        "qualityGateFailed": 0,
+        "qualityGateTotal": 0
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ out/
 .env*.local
 
 # SQLite database files
-data/
+/data/
 .omega/
 *.db
 *.db-shm

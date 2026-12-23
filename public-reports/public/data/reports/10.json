@@ -1,0 +1,99 @@
+{
+  "id": 10,
+  "reportDate": "2026-12-19",
+  "timezone": "Asia/Calcutta",
+  "periodStart": "2026-12-18T18:30:00.000Z",
+  "periodEnd": "2026-12-19T18:30:00.000Z",
+  "generatedAt": "2026-12-23T15:05:35.217Z",
+  "generationSource": "runner",
+  "exportedAt": "2026-12-23T20:12:09.037Z",
+  "repository": {
+    "owner": "Vedant-Manjrekar",
+    "repo": "Task_Flow_API"
+  },
+  "summary": {
+    "version": 1,
+    "repository": {
+      "owner": "Vedant-Manjrekar",
+      "repo": "Task_Flow_API"
+    },
+    "activity": {
+      "prsTracked": 5,
+      "prsWithMonitoringActivity": 3,
+      "newPrsDetected": 3,
+      "newFailuresDetected": 2,
+      "prsInvestigated": 3,
+      "fixesProposed": 3
+    },
+    "repairOutcomes": {
+      "fixesVerified": 4,
+      "fixesFailedVerification": 0,
+      "fixesInconclusive": 0,
+      "approvalsRequested": 0,
+      "fixesAwaitingApproval": 3,
+      "fixesPushed": 0,
+      "pushesRejected": 0,
+      "pushesFailed": 0,
+      "failedWorkflows": 0,
+      "interruptedWorkflows": 0
+    },
+    "humanIntervention": {
+      "approvalsRequested": 0,
+      "approvalsGranted": 0,
+      "approvalsRejected": 0,
+      "waitingForHumanDecision": 3,
+      "decisions": [],
+      "pendingNow": [
+        {
+          "omegaRunId": "workflow_run_796dba62-d287-4467-be33-3d034ce8f39a",
+          "prNumber": null,
+          "prTitle": null,
+          "waitingSince": "2026-12-23T14:50:22.397Z",
+          "verificationOverallStatus": null
+        },
+        {
+          "omegaRunId": "workflow_run_2cc884fc-f4d5-47ce-a999-cec7a29782fe",
+          "prNumber": null,
+          "prTitle": null,
+          "waitingSince": "2026-12-23T14:50:22.397Z",
+          "verificationOverallStatus": null
+        },
+        {
+          "omegaRunId": "workflow_run_9f4212c1-7a62-4277-8a7e-dca2242ca231",
+          "prNumber": null,
+          "prTitle": null,
+          "waitingSince": "2026-12-23T14:50:22.397Z",
+          "verificationOverallStatus": null
+        }
+      ]
+    },
+    "reliability": {
+      "runnerJobsCreated": 0,
+      "runnerJobsSucceeded": 0,
+      "runnerJobsFailed": 0,
+      "runnerJobsExhausted": 0,
+      "runnerJobRetries": 0,
+      "runnerAvailability": null,
+      "recoveryEvents": {
+        "workflowInterrupted": 0,
+        "markedStale": 0,
+        "workflowResumed": 0
+      },
+      "monitoringRunFailures": 0,
+      "lastSystemError": null
+    },
+    "highlights": {
+      "pushedFixes": [],
+      "failedVerifications": [],
+      "failedWorkflows": []
+    }
+  },
+  "qualityGate": {
+    "totalChecks": 0,
+    "passed": 0,
+    "failed": 0,
+    "pending": 0,
+    "other": 0,
+    "checks": []
+  }
+}

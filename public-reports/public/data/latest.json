@@ -1,0 +1,671 @@
+{
+  "id": 15,
+  "reportDate": "2026-12-23",
+  "timezone": "Asia/Calcutta",
+  "periodStart": "2026-12-22T18:30:00.000Z",
+  "periodEnd": "2026-12-23T18:30:00.000Z",
+  "generatedAt": "2026-12-23T18:31:12.133Z",
+  "generationSource": "runner",
+  "exportedAt": "2026-12-23T20:12:09.037Z",
+  "repository": {
+    "owner": "Vedant-Manjrekar",
+    "repo": "Task_Flow_API"
+  },
+  "summary": {
+    "version": 1,
+    "repository": {
+      "owner": "Vedant-Manjrekar",
+      "repo": "Task_Flow_API"
+    },
+    "activity": {
+      "prsTracked": 6,
+      "prsWithMonitoringActivity": 6,
+      "newPrsDetected": 2,
+      "newFailuresDetected": 2,
+      "prsInvestigated": 2,
+      "fixesProposed": 2
+    },
+    "repairOutcomes": {
+      "fixesVerified": 2,
+      "fixesFailedVerification": 1,
+      "fixesInconclusive": 0,
+      "approvalsRequested": 2,
+      "fixesAwaitingApproval": 0,
+      "fixesPushed": 3,
+      "pushesRejected": 1,
+      "pushesFailed": 0,
+      "failedWorkflows": 8,
+      "interruptedWorkflows": 3
+    },
+    "humanIntervention": {
+      "approvalsRequested": 2,
+      "approvalsGranted": 22,
+      "approvalsRejected": 7,
+      "waitingForHumanDecision": 0,
+      "decisions": [
+        {
+          "approvalRecordId": 56,
+          "omegaRunId": "workflow_run_e204885b-bc9a-46b8-aea8-138cda4c13a9",
+          "prNumber": 6,
+          "prTitle": "Bug: Task completion status cannot be reset to false",
+          "decision": "approved",
+          "approvedBy": "dashboard-operator",
+          "reason": null,
+          "decidedAt": "2026-12-23T17:35:51.200Z",
+          "headSha": "b26839e2046d444410c914942861197e9c8d0c7d",
+          "runStatus": "succeeded",
+          "verificationOverallStatus": "passed",
+          "pushOutcome": {
+            "status": "pushed",
+            "pushedCommitSha": "faa272317d5f2d27a4bc150faff4052875db974e",
+            "errorMessage": null,
+            "autonomous": false,
+            "createdAt": "2026-12-23T17:35:54.521Z"
+          }
+        },
+        {
+          "approvalRecordId": 55,
+          "omegaRunId": "workflow_run_4a12092a-ea52-4701-a863-8fadef2be3fe",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T16:12:31.227Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 54,
+          "omegaRunId": "workflow_run_8faf9ba5-32b5-41cf-950f-a2b47643941e",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T16:12:28.049Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 53,
+          "omegaRunId": "workflow_run_97715034-78de-451b-8273-a529c0ac7a70",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "approved",
+          "approvedBy": "dashboard-operator",
+          "reason": null,
+          "decidedAt": "2026-12-23T16:07:28.080Z",
+          "headSha": "0d20edee916c7b6cde9e0304d9b1bee02865dc50",
+          "runStatus": "succeeded",
+          "verificationOverallStatus": "passed",
+          "pushOutcome": {
+            "status": "pushed",
+            "pushedCommitSha": "52194e262f2096d8ad895ddbd54bcde102936d12",
+            "errorMessage": null,
+            "autonomous": false,
+            "createdAt": "2026-12-23T16:07:32.103Z"
+          }
+        },
+        {
+          "approvalRecordId": 52,
+          "omegaRunId": "workflow_run_9c994ec1-675a-4841-b529-e174ceaf33a7",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T15:59:41.609Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 51,
+          "omegaRunId": "workflow_run_8b111da5-0eb4-4485-be67-d5498da243d0",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T15:59:37.653Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 50,
+          "omegaRunId": "workflow_run_9fd42f4d-e128-4cd7-a88f-f335ca6e76a3",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T15:59:14.753Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 49,
+          "omegaRunId": "workflow_run_4c261f0a-f843-4000-a2d0-331065afed34",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T15:59:11.802Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 48,
+          "omegaRunId": "workflow_run_d77b5807-fcc5-4a97-bc09-0646813a1263",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T15:49:59.976Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 47,
+          "omegaRunId": "workflow_run_60725057-5779-49cf-9766-10f66ebca24f",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T15:49:57.069Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 46,
+          "omegaRunId": "workflow_run_3df44b0f-5cbd-4acf-83ed-8df76db06abf",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T15:30:23.311Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 45,
+          "omegaRunId": "workflow_run_3ac71719-a15d-482c-992b-d0721932e1ed",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T15:30:19.925Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 44,
+          "omegaRunId": "workflow_run_6a844f94-7384-49c6-8a98-b15767ad24f4",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T15:17:34.126Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 43,
+          "omegaRunId": "workflow_run_2253cac1-d990-48ce-89a6-c2f6fbd95751",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T15:17:31.304Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 42,
+          "omegaRunId": "workflow_run_b25fde77-0059-4d4b-b8cf-3cde3eb648e5",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "decision": "rejected",
+          "approvedBy": "vedant",
+          "reason": "Do not push yet",
+          "decidedAt": "2026-12-23T15:16:20.552Z",
+          "headSha": null,
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 41,
+          "omegaRunId": "workflow_run_c1e7ef36-0077-4b52-8b46-d3341bd65304",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T15:16:17.742Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 40,
+          "omegaRunId": "workflow_run_698ffacc-701c-4911-b7eb-2d0ced18a22d",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T14:45:16.461Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 39,
+          "omegaRunId": "workflow_run_e45eff5a-401d-4188-a883-51cbe9da02bc",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T14:44:53.071Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 38,
+          "omegaRunId": "workflow_run_3753cb0b-1bc4-43ae-85aa-bd7ab76a57ff",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T14:41:12.487Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 31,
+          "omegaRunId": "workflow_run_cdd24baf-c4d3-4317-856f-7a34a93b5d6d",
+          "prNumber": 4,
+          "prTitle": "refactor: streamline field presence checks in updateTask",
+          "decision": "approved",
+          "approvedBy": "dashboard-operator",
+          "reason": null,
+          "decidedAt": "2026-12-23T14:37:24.016Z",
+          "headSha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+          "runStatus": "succeeded",
+          "verificationOverallStatus": "passed",
+          "pushOutcome": {
+            "status": "pushed",
+            "pushedCommitSha": "36a90ac237d23adf5dade9eae6d9d2c381fa5b46",
+            "errorMessage": null,
+            "autonomous": false,
+            "createdAt": "2026-12-23T09:26:01.761Z"
+          }
+        },
+        {
+          "approvalRecordId": 36,
+          "omegaRunId": "workflow_run_e242a862-d27f-40db-ad80-1219df65724b",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T14:28:58.428Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 35,
+          "omegaRunId": "workflow_run_d635b9f2-f0d3-4d16-91c2-7067ebf2ece7",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T14:24:03.324Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 34,
+          "omegaRunId": "workflow_run_a3a54158-330c-429f-a56d-a4e6a28ddc60",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T14:19:15.041Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 33,
+          "omegaRunId": "workflow_run_7baecca4-7041-441d-9618-97f7d6b98cbb",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T13:17:01.435Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 32,
+          "omegaRunId": "workflow_run_2f59af9b-f305-4e0d-b549-1e502731d9b3",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T12:46:30.686Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 30,
+          "omegaRunId": "workflow_run_4a6c59db-c82a-4ca7-b0f2-a5041cd32b42",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T08:49:25.547Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 29,
+          "omegaRunId": "workflow_run_1b4ec3aa-0a86-4dc0-87ac-9fd1d3e7e599",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T08:47:36.246Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 28,
+          "omegaRunId": "workflow_run_c966f1a2-7dd2-4a28-8201-11d90b606d9e",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T07:41:02.865Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        },
+        {
+          "approvalRecordId": 27,
+          "omegaRunId": "workflow_run_2b9d6354-59a5-4fb8-9d02-42b815ac91a8",
+          "prNumber": 1,
+          "prTitle": "fix: filter completed tasks in getAllTasks",
+          "decision": "approved",
+          "approvedBy": "vedant",
+          "reason": "Verified and safe",
+          "decidedAt": "2026-12-23T07:28:51.448Z",
+          "headSha": "sha-1",
+          "runStatus": null,
+          "verificationOverallStatus": "passed",
+          "pushOutcome": null
+        }
+      ],
+      "pendingNow": []
+    },
+    "reliability": {
+      "runnerJobsCreated": 2,
+      "runnerJobsSucceeded": 2,
+      "runnerJobsFailed": 0,
+      "runnerJobsExhausted": 0,
+      "runnerJobRetries": 0,
+      "runnerAvailability": null,
+      "recoveryEvents": {
+        "workflowInterrupted": 0,
+        "markedStale": 3,
+        "workflowResumed": 2
+      },
+      "monitoringRunFailures": 0,
+      "lastSystemError": null
+    },
+    "highlights": {
+      "pushedFixes": [
+        {
+          "prNumber": 6,
+          "prTitle": "Bug: Task completion status cannot be reset to false",
+          "workspaceId": "pr-6-f0-2026-12-23T17-00-56-148Z-24caeb88",
+          "omegaRunId": "workflow_run_e204885b-bc9a-46b8-aea8-138cda4c13a9",
+          "originalHeadSha": "b26839e2046d444410c914942861197e9c8d0c7d",
+          "pushedCommitSha": "faa272317d5f2d27a4bc150faff4052875db974e",
+          "autonomous": false,
+          "approval": {
+            "decision": "approved",
+            "approvedBy": "dashboard-operator",
+            "decidedAt": "2026-12-23T17:35:51.200Z"
+          },
+          "pushedAt": "2026-12-23T17:35:54.521Z"
+        },
+        {
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "workspaceId": "pr-5-f0-2026-12-23T16-05-10-996Z-93d93c05",
+          "omegaRunId": "workflow_run_97715034-78de-451b-8273-a529c0ac7a70",
+          "originalHeadSha": "0d20edee916c7b6cde9e0304d9b1bee02865dc50",
+          "pushedCommitSha": "52194e262f2096d8ad895ddbd54bcde102936d12",
+          "autonomous": false,
+          "approval": {
+            "decision": "approved",
+            "approvedBy": "dashboard-operator",
+            "decidedAt": "2026-12-23T16:07:28.080Z"
+          },
+          "pushedAt": "2026-12-23T16:07:32.103Z"
+        },
+        {
+          "prNumber": 4,
+          "prTitle": "refactor: streamline field presence checks in updateTask",
+          "workspaceId": "pr-4-f0-2026-12-22T07-20-46-816Z-91a08de4",
+          "omegaRunId": "workflow_run_cdd24baf-c4d3-4317-856f-7a34a93b5d6d",
+          "originalHeadSha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+          "pushedCommitSha": "36a90ac237d23adf5dade9eae6d9d2c381fa5b46",
+          "autonomous": false,
+          "approval": {
+            "decision": "approved",
+            "approvedBy": "dashboard-operator",
+            "decidedAt": "2026-12-23T14:37:24.016Z"
+          },
+          "pushedAt": "2026-12-23T09:26:01.761Z"
+        }
+      ],
+      "failedVerifications": [
+        {
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "workspaceId": "pr-5-f0-2026-12-23T15-05-43-446Z-9d5573c1",
+          "overallStatus": "failed",
+          "dependencyStatus": "passed",
+          "testStatus": "failed",
+          "lintStatus": "passed",
+          "fixValidationStatus": "validated",
+          "createdAt": "2026-12-23T15:06:07.941Z"
+        }
+      ],
+      "failedWorkflows": [
+        {
+          "omegaRunId": "workflow_run_5405deaa-2930-4e7c-8bec-bd6ff1beddcd",
+          "prNumber": 6,
+          "prTitle": "Bug: Task completion status cannot be reset to false",
+          "lastErrorCode": null,
+          "lastErrorMessage": "Agent endpoint /api/agents/failure-investigator/run failed (502): AI_PROVIDER_ERROR: gemini:gemini-2.5-flash returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"sta…",
+          "settledAt": "2026-12-23T16:58:38.116Z"
+        },
+        {
+          "omegaRunId": "workflow_run_46149e13-7318-42c8-88f1-364807f16160",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "lastErrorCode": null,
+          "lastErrorMessage": "Agent endpoint /api/agents/failure-investigator/run failed (502): AI_PROVIDER_ERROR: gemini:gemini-2.5-flash returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"sta…",
+          "settledAt": "2026-12-23T16:03:51.262Z"
+        },
+        {
+          "omegaRunId": "workflow_run_00ee10fb-add9-4bc3-8cf1-1b1050f7c5c3",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "lastErrorCode": null,
+          "lastErrorMessage": "Agent endpoint /api/agents/failure-investigator/run failed (502): AI_PROVIDER_ERROR: gemini:gemini-2.5-flash returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"sta…",
+          "settledAt": "2026-12-23T16:03:00.446Z"
+        },
+        {
+          "omegaRunId": "workflow_run_a7d9c3f7-8749-4ecc-8f80-cb67b0767486",
+          "prNumber": 5,
+          "prTitle": "refactor: extract deleted task via slice in deleteTask",
+          "lastErrorCode": null,
+          "lastErrorMessage": "Agent endpoint /api/agents/failure-investigator/run failed (502): AI_PROVIDER_ERROR: gemini:gemini-2.5-flash returned HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"sta…",
+          "settledAt": "2026-12-23T16:02:21.433Z"
+        },
+        {
+          "omegaRunId": "workflow_run_23e831ae-32e2-433d-a875-68af1ad3d7a5",
+          "prNumber": null,
+          "prTitle": null,
+          "lastErrorCode": null,
+          "lastErrorMessage": null,
+          "settledAt": "2026-12-23T14:50:22.397Z"
+        },
+        {
+          "omegaRunId": "workflow_run_438575be-b4af-4ce7-930e-ec74c150af8c",
+          "prNumber": null,
+          "prTitle": null,
+          "lastErrorCode": null,
+          "lastErrorMessage": null,
+          "settledAt": "2026-12-23T14:50:22.397Z"
+        },
+        {
+          "omegaRunId": "workflow_run_508dd185-9ae7-4921-8df1-0b1d55114235",
+          "prNumber": null,
+          "prTitle": null,
+          "lastErrorCode": null,
+          "lastErrorMessage": null,
+          "settledAt": "2026-12-23T14:50:22.397Z"
+        },
+        {
+          "omegaRunId": "workflow_run_976e4ff6-d1e0-477f-9a1e-4d9ff615fe22",
+          "prNumber": null,
+          "prTitle": null,
+          "lastErrorCode": null,
+          "lastErrorMessage": null,
+          "settledAt": "2026-12-23T14:50:22.397Z"
+        }
+      ]
+    }
+  },
+  "qualityGate": {
+    "totalChecks": 5,
+    "passed": 5,
+    "failed": 0,
+    "pending": 0,
+    "other": 0,
+    "checks": [
+      {
+        "prNumber": 6,
+        "name": "SonarCloud Code Analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "faa272317d5f2d27a4bc150faff4052875db974e",
+        "observedAt": "2026-12-23T17:36:26Z",
+        "detailsUrl": "https://sonarcloud.io/dashboard?id=Vedant-Manjrekar_Task_Flow_API&pullRequest=6"
+      },
+      {
+        "prNumber": 6,
+        "name": "SonarCloud Code Analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "b26839e2046d444410c914942861197e9c8d0c7d",
+        "observedAt": "2026-12-23T16:44:40Z",
+        "detailsUrl": "https://sonarcloud.io/dashboard?id=Vedant-Manjrekar_Task_Flow_API&pullRequest=6"
+      },
+      {
+        "prNumber": 5,
+        "name": "SonarCloud Code Analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "52194e262f2096d8ad895ddbd54bcde102936d12",
+        "observedAt": "2026-12-23T16:08:07Z",
+        "detailsUrl": "https://sonarcloud.io/dashboard?id=Vedant-Manjrekar_Task_Flow_API&pullRequest=5"
+      },
+      {
+        "prNumber": 5,
+        "name": "SonarCloud Code Analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "0d20edee916c7b6cde9e0304d9b1bee02865dc50",
+        "observedAt": "2026-12-23T14:58:59Z",
+        "detailsUrl": "https://sonarcloud.io/dashboard?id=Vedant-Manjrekar_Task_Flow_API&pullRequest=5"
+      },
+      {
+        "prNumber": 4,
+        "name": "SonarCloud Code Analysis",
+        "status": "completed",
+        "conclusion": "success",
+        "headSha": "36a90ac237d23adf5dade9eae6d9d2c381fa5b46",
+        "observedAt": "2026-12-23T09:26:38Z",
+        "detailsUrl": "https://sonarcloud.io/dashboard?id=Vedant-Manjrekar_Task_Flow_API&pullRequest=4"
+      }
+    ]
+  }
+}
