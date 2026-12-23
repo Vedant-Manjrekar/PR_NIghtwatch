@@ -1,0 +1,164 @@
+{
+  "capturedAtUtc": "2026-12-22T06:19:13Z",
+  "phase": "preflight-baseline",
+  "readOnly": true,
+  "projectGitCommitSha": "f2b1b0d521c679b828174234dcaba7a0c67e4753",
+  "projectWorkingTree": "dirty (Task 6.3 implementation uncommitted; do not commit or push)",
+  "processes": {
+    "runnerProcesses": [],
+    "nextServerProcesses": [],
+    "healthPort3117Listening": false,
+    "appPort3000Listening": false,
+    "conflictingRunnerUsingLogFile": false
+  },
+  "environment": {
+    "source": ".env.local (tsx does not auto-load it)",
+    "present": {
+      "GITHUB_TOKEN": true,
+      "GITHUB_OWNER": "Vedant-Manjrekar",
+      "GITHUB_REPO": "Task_Flow_API",
+      "PR_NIGHTWATCH_BASE_URL": "http://localhost:3000",
+      "ALLOW_AUTONOMOUS_PUSH": "false",
+      "AI_PROVIDER": "gemini",
+      "GEMINI_API_KEY": true
+    },
+    "defaultsVerifiedInEnvTs": {
+      "RUNNER_POLL_INTERVAL_MS": 120000,
+      "RUNNER_HEALTH_ENABLED": true,
+      "RUNNER_HEALTH_HOST": "127.0.0.1",
+      "RUNNER_HEALTH_PORT": 3117,
+      "RUNNER_LOG_FILE": "./data/logs/runner.jsonl",
+      "RUNNER_LOG_MAX_BYTES": 10485760,
+      "RUNNER_LOG_MAX_FILES": 5,
+      "RUNNER_LOG_STDOUT": true
+    },
+    "secretsExposed": false
+  },
+  "logging": {
+    "configuredActiveLog": "data/logs/runner.jsonl",
+    "rotationPattern": ".1 through .5 (maxFiles=5, maxBytes=10485760)",
+    "logDirectoryExistsAtBaseline": false,
+    "existingLogFiles": [],
+    "jsonlAppendOnly": true,
+    "logDirectoryAutoCreatedByFileLogSink": true
+  },
+  "disk": {
+    "filesystemAvail": "14Gi",
+    "filesystemSize": "228Gi",
+    "totalDataDirBytesApprox": 539000000,
+    "workspacesDirBytesApprox": 538000000,
+    "workspaceDirectories": 10
+  },
+  "database": {
+    "path": "data/pr_nightwatch.db",
+    "walMode": true,
+    "mainDbBytes": 417792,
+    "walBytes": 107152,
+    "shmBytes": 32768,
+    "tableCounts": {
+      "pull_requests": 3,
+      "ci_checks": 6,
+      "workflow_runs": 3,
+      "task_status": 6,
+      "monitoring_runs": 13,
+      "monitoring_events": 6,
+      "investigation_reports": 10,
+      "verification_reports": 10,
+      "push_approvals": 22,
+      "push_intents": 0,
+      "push_executions": 3,
+      "orchestration_runs": 0,
+      "orchestration_run_events": 0,
+      "orchestration_reconciliation_leases": 0,
+      "runner_jobs": 0
+    },
+    "runnerJobs": [],
+    "runnerJobsStatusCounts": {},
+    "orchestrationRunsStatusCounts": {},
+    "orchestrationRunEventsCount": 0,
+    "pushApprovals": {
+      "total": 22,
+      "decisions": { "approved": 22, "rejected": 0 },
+      "byPr": { "1": 20, "2": 1, "3": 1 },
+      "latestDecidedAt": "2026-12-20T19:58:54.066Z"
+    },
+    "pushIntents": {
+      "total": 0,
+      "pending": 0,
+      "unresolved": []
+    },
+    "pushExecutions": {
+      "total": 3,
+      "autonomous": 0,
+      "statuses": { "pushed": 3 },
+      "note": "Historical pre-run records; no runner-created push executions."
+    },
+    "monitoringRuns": 13
+  },
+  "omegaRunStore": {
+    "path": ".omega/workflow-runs.json",
+    "format": "omega-encrypted-store v2 aes-256-gcm",
+    "bytes": 7919981,
+    "readableWithoutDecryption": false
+  },
+  "demoRepository": {
+    "repository": "Vedant-Manjrekar/Task_Flow_API",
+    "access": "read-only GitHub REST API",
+    "defaultBranch": "main",
+    "pushedAt": "2026-12-19T21:45:55Z",
+    "updatedAt": "2026-12-18T16:06:31Z",
+    "githubRateLimitCore": { "limit": 5000, "remaining": 5000 },
+    "remoteBranches": [
+      { "name": "main", "sha": "d1efa6b66a92a119f626017b7ca3ec9c655ebdeb" },
+      { "name": "bug/incorrect-task-filter", "sha": "bb99547a2e8ece86322e9d34054301d8af05fd8b" },
+      { "name": "bug/allow-empty-title", "sha": "7c3cdf8486c47e581614a638339012bd8cc2b196" },
+      { "name": "security/mass-assignment-update", "sha": "e665daef5925dea0e669eb5718544653da6f00ff" }
+    ],
+    "openPullRequests": [
+      {
+        "number": 1,
+        "headSha": "bb99547a2e8ece86322e9d34054301d8af05fd8b",
+        "headRef": "bug/incorrect-task-filter",
+        "updatedAt": "2026-12-19T21:07:50Z",
+        "title": "fix: filter completed tasks in getAllTasks",
+        "checkRuns": [
+          { "name": "SonarCloud Code Analysis", "status": "completed", "conclusion": "success" },
+          { "name": "test-and-lint", "status": "completed", "conclusion": "success" }
+        ],
+        "workflowRuns": [
+          { "id": 50539831609, "name": "Node.js CI", "status": "completed", "conclusion": "success" }
+        ]
+      },
+      {
+        "number": 2,
+        "headSha": "7c3cdf8486c47e581614a638339012bd8cc2b196",
+        "headRef": "bug/allow-empty-title",
+        "updatedAt": "2026-12-19T21:32:23Z",
+        "title": "bug: allow empty task titles",
+        "checkRuns": [
+          { "name": "SonarCloud Code Analysis", "status": "completed", "conclusion": "success" },
+          { "name": "test-and-lint", "status": "completed", "conclusion": "success" }
+        ],
+        "workflowRuns": [
+          { "id": 50542298383, "name": "Node.js CI", "status": "completed", "conclusion": "success" }
+        ]
+      },
+      {
+        "number": 3,
+        "headSha": "e665daef5925dea0e669eb5718544653da6f00ff",
+        "headRef": "security/mass-assignment-update",
+        "updatedAt": "2026-12-19T21:46:20Z",
+        "title": "refactor: simplify task update assignment",
+        "checkRuns": [
+          { "name": "SonarCloud Code Analysis", "status": "completed", "conclusion": "success" },
+          { "name": "test-and-lint", "status": "completed", "conclusion": "success" }
+        ],
+        "workflowRuns": [
+          { "id": 50543704154, "name": "Node.js CI", "status": "completed", "conclusion": "success" }
+        ]
+      }
+    ],
+    "eligibleFailingPrs": [],
+    "note": "All open PR head SHAs currently have passing check runs AND passing Node.js CI workflow runs. The local DB head_sha values are stale relative to remote; the runner sync will update them on the first poll."
+  }
+}

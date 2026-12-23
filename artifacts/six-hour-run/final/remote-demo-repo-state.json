@@ -1,0 +1,38 @@
+{
+  "repository": "Vedant-Manjrekar/Task_Flow_API",
+  "defaultBranch": "main",
+  "pushedAt": "2026-12-22T06:56:55Z",
+  "updatedAt": "2026-12-18T16:06:31Z",
+  "rateLimitRemaining": null,
+  "openPullRequests": [
+    {
+      "number": 4,
+      "headSha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+      "headRef": "bug/ignore-false-completed-flag",
+      "updatedAt": "2026-12-22T06:58:07Z",
+      "title": "refactor: streamline field presence checks in updateTask"
+    },
+    {
+      "number": 3,
+      "headSha": "e665daef5925dea0e669eb5718544653da6f00ff",
+      "headRef": "security/mass-assignment-update",
+      "updatedAt": "2026-12-19T21:46:20Z",
+      "title": "refactor: simplify task update assignment"
+    },
+    {
+      "number": 2,
+      "headSha": "7c3cdf8486c47e581614a638339012bd8cc2b196",
+      "headRef": "bug/allow-empty-title",
+      "updatedAt": "2026-12-19T21:32:23Z",
+      "title": "bug: allow empty task titles"
+    },
+    {
+      "number": 1,
+      "headSha": "bb99547a2e8ece86322e9d34054301d8af05fd8b",
+      "headRef": "bug/incorrect-task-filter",
+      "updatedAt": "2026-12-19T21:07:50Z",
+      "title": "fix: filter completed tasks in getAllTasks"
+    }
+  ],
+  "secretsExposed": false
+}

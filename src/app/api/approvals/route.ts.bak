@@ -1,0 +1,181 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+
+function runStatusFromDecision(decision: string | null): string | null {
+  if (decision === 'approved') return 'completed';
+  if (decision === 'rejected') return 'completed';
+  return null;
+}
+
+export async function GET() {
+  // Fetch omega runs waiting for approval
+  const omegaRuns = await prisma.omegaRun.findMany({
+    where: {
+      workflowId: 'pr-nightwatch-orchestration',
+      currentStage: 'push_approval',
+    },
+    orderBy: { lastTransitionAt: 'desc' },
+  });
+
+  // Fetch all approval decisions
+  const allDecisions = await prisma.approvalDecision.findMany({
+    orderBy: { decidedAt: 'desc' },
+  });
+
+  // Index decisions by omegaRunId, keeping only the latest per run
+  const latestDecisionByRunId: Record<string, any> = {};
+  for (const decision of allDecisions) {
+    if (!latestDecisionByRunId[decision.omegaRunId]) {
+      latestDecisionByRunId[decision.omegaRunId] = decision;
+    }
+  }
+
+  const pending = [];
+  const recentDecisions = [];
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+
+  for (const run of omegaRuns) {
+    const latestDecision = latestDecisionByRunId[run.omegaRunId];
+    const runStatus = runStatusFromDecision(latestDecision?.decision ?? null);
+
+    const entry = {
+      run: {
+        id: run.id,
+        omegaRunId: run.omegaRunId,
+        workflowId: run.workflowId,
+        prNumber: run.prNumber,
+        findingIndex: run.findingIndex,
+        status: runStatus ?? run.status,
+        omegaStatus: run.omegaStatus,
+        currentStage: run.currentStage,
+        approvalId: run.approvalId,
+        approvalDecision: latestDecision?.decision ?? null,
+        runStorePath: run.runStorePath,
+        lastErrorCode: run.lastErrorCode,
+        lastErrorMessage: run.lastErrorMessage,
+        startedAt: run.startedAt,
+        completedAt: run.completedAt ?? (runStatus ? new Date().toISOString() : null),
+        lastTransitionAt: run.lastTransitionAt,
+        createdAt: run.createdAt,
+        updatedAt: run.updatedAt,
+        instanceId: run.instanceId,
+        ownerPid: run.ownerPid,
+        ownerStartedAt: run.ownerStartedAt,
+        heartbeatAt: run.heartbeatAt,
+        leaseExpiresAt: run.leaseExpiresAt,
+        attempt: run.attempt,
+        idempotencyKey: run.idempotencyKey,
+        resultOmegaRunId: run.resultOmegaRunId,
+        resumedFromRunId: run.resumedFromRunId,
+        reconciliationCount: run.reconciliationCount,
+        prTitle: run.prTitle,
+      },
+      prNumber: run.prNumber,
+      prTitle: run.prTitle,
+      prUrl: run.prUrl,
+      headBranch: run.headBranch,
+      baseBranch: run.baseBranch,
+      headSha: run.headSha,
+      repository: run.repository,
+      latestVerification: run.latestVerification,
+      qualityGate: run.qualityGate,
+      approvalId: run.approvalId,
+      waitingSince: run.waitingSince,
+    };
+
+    // Only include in pending if NO decision has been made yet.
+    // This prevents an older pending record from overriding a newer
+    // approval decision.
+    if (!latestDecision) {
+      pending.push(entry);
+    }
+
+    // Include recent decisions (within last 30 days)
+    if (latestDecision) {
+      const decidedAt = new Date(latestDecision.decidedAt);
+      if (decidedAt >= thirtyDaysAgo) {
+        recentDecisions.push({
+          approval: {
+            id: latestDecision.id,
+            omegaRunId: latestDecision.omegaRunId,
+            approvalId: latestDecision.approvalId,
+            prNumber: latestDecision.prNumber,
+            workspaceId: latestDecision.workspaceId,
+            headBranch: latestDecision.headBranch,
+            baseBranch: latestDecision.baseBranch,
+            headSha: latestDecision.headSha,
+            decision: latestDecision.decision,
+            approvedBy: latestDecision.approvedBy,
+            reason: latestDecision.reason,
+            decidedAt: latestDecision.decidedAt,
+          },
+          runStatus: runStatus ?? run.status,
+        });
+      }
+    }
+  }
+
+  return NextResponse.json({ pending, recentDecisions });
+}
+
+export async function POST(request: NextRequest) {
+  const body = await request.json();
+  const { omegaRunId, approvalId, prNumber, decision, approvedBy, reason, headSha } = body;
+
+  if (!omegaRunId || !decision || !approvedBy) {
+    return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+  }
+
+  const omegaRun = await prisma.omegaRun.findUnique({
+    where: { omegaRunId },
+  });
+
+  if (!omegaRun) {
+    return NextResponse.json({ error: 'Omega run not found' }, { status: 404 });
+  }
+
+  // Create the approval decision
+  const approvalDecision = await prisma.approvalDecision.create({
+    data: {
+      omegaRunId,
+      approvalId,
+      prNumber,
+      headBranch: omegaRun.headBranch,
+      baseBranch: omegaRun.baseBranch,
+      headSha: headSha || omegaRun.headSha,
+      decision,
+      approvedBy,
+      reason: reason || null,
+      decidedAt: new Date(),
+    },
+  });
+
+  // Update the omega run status to reflect the decision so that an
+  // older pending record cannot override a newer approval decision.
+  const newStatus = runStatusFromDecision(decision);
+  await prisma.omegaRun.update({
+    where: { id: omegaRun.id },
+    data: {
+      status: newStatus || omegaRun.status,
+      completedAt: newStatus ? new Date().toISOString() : omegaRun.completedAt,
+      lastTransitionAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+  });
+
+  return NextResponse.json({
+    approval: {
+      id: approvalDecision.id,
+      omegaRunId: approvalDecision.omegaRunId,
+      approvalId: approvalDecision.approvalId,
+      prNumber: approvalDecision.prNumber,
+      decision: approvalDecision.decision,
+      approvedBy: approvalDecision.approvedBy,
+      reason: approvalDecision.reason,
+      decidedAt: approvalDecision.decidedAt,
+    },
+    runStatus: newStatus || omegaRun.status,
+  });
+}

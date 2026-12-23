@@ -1,0 +1,74 @@
+{
+  "capturedAtUtc": "2026-12-22T07:19:31Z",
+  "phase": "authorized-start-baseline",
+  "readOnly": true,
+  "nextApiHealth": {
+    "status": "ok",
+    "repository": "Vedant-Manjrekar/Task_Flow_API",
+    "githubTokenConfigured": true,
+    "databaseConnected": true,
+    "timestamp": "2026-12-22T07:19:31.514Z"
+  },
+  "database": {
+    "path": "data/pr_nightwatch.db",
+    "tableCounts": {
+      "ci_checks": 8,
+      "investigation_reports": 10,
+      "monitoring_events": 6,
+      "monitoring_runs": 13,
+      "orchestration_reconciliation_leases": 0,
+      "orchestration_run_events": 3,
+      "orchestration_runs": 1,
+      "pull_requests": 4,
+      "push_approvals": 22,
+      "push_executions": 3,
+      "push_intents": 0,
+      "runner_jobs": 1,
+      "task_status": 7,
+      "verification_reports": 10,
+      "workflow_runs": 7
+    },
+    "pullRequests": [
+      {
+        "pr_number": 1,
+        "head_sha": "bb99547a2e8ece86322e9d34054301d8af05fd8b",
+        "state": "open"
+      },
+      {
+        "pr_number": 2,
+        "head_sha": "7c3cdf8486c47e581614a638339012bd8cc2b196",
+        "state": "open"
+      },
+      {
+        "pr_number": 3,
+        "head_sha": "e665daef5925dea0e669eb5718544653da6f00ff",
+        "state": "open"
+      },
+      {
+        "pr_number": 4,
+        "head_sha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+        "state": "open"
+      }
+    ],
+    "pushApprovalDecisions": {
+      "approved": 22
+    },
+    "runnerJobs": [
+      {
+        "id": 1,
+        "pr_number": 4,
+        "head_sha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+        "status": "pending",
+        "attempts": 1,
+        "max_attempts": 2,
+        "last_error": "Workflow ended with status 'failed'"
+      }
+    ]
+  },
+  "files": {
+    "data/pr_nightwatch.db": 442368,
+    "data/pr_nightwatch.db-wal": 510912,
+    "data/pr_nightwatch.db-shm": 32768
+  },
+  "runnerHealthPort3117Listening": false
+}

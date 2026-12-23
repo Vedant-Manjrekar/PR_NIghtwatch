@@ -1,0 +1,38 @@
+
+> pr-nightwatch@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1278ms
+ ✓ Compiled /api/health in 365ms (158 modules)
+ GET /api/health 200 in 442ms
+ GET /api/health 200 in 5ms
+ GET /api/health 200 in 4ms
+ ✓ Compiled /api/agents/pr-monitor/run in 327ms (250 modules)
+ POST /api/agents/pr-monitor/run 200 in 1568ms
+ ✓ Compiled /api/agents/failure-investigator/run in 115ms (262 modules)
+ POST /api/agents/failure-investigator/run 200 in 11559ms
+ ✓ Compiled /api/agents/coding-worker/run in 120ms (272 modules)
+ POST /api/agents/coding-worker/run 200 in 20327ms
+ ✓ Compiled /api/agents/verification/run in 86ms (279 modules)
+ POST /api/agents/verification/run 200 in 4002ms
+ ✓ Compiled /api/agents/quality-gate/run in 70ms (281 modules)
+ POST /api/agents/quality-gate/run 200 in 91ms
+ ✓ Compiled /api/health in 139ms (158 modules)
+ GET /api/health 200 in 243ms
+ GET /api/health 200 in 16ms
+ GET /api/health 200 in 7ms
+ GET /api/health 200 in 8ms
+ GET /api/health 200 in 14ms
+ GET /api/health 200 in 11ms
+ GET /api/health 200 in 5ms
+ GET /api/health 200 in 10ms
+ GET /api/health 200 in 8ms
+ GET /api/health 200 in 15ms
+ GET /api/health 200 in 9ms
+ GET /api/health 200 in 14ms
+[?25h

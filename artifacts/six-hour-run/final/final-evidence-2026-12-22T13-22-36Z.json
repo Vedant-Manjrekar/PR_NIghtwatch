@@ -1,0 +1,269 @@
+{
+  "capturedAtUtc": "2026-12-22T13:22:36Z",
+  "phase": "final-post-shutdown",
+  "readOnly": true,
+  "database": {
+    "path": "data/pr_nightwatch.db",
+    "tableCounts": {
+      "ci_checks": 8,
+      "investigation_reports": 11,
+      "monitoring_events": 8,
+      "monitoring_runs": 14,
+      "orchestration_reconciliation_leases": 0,
+      "orchestration_run_events": 15,
+      "orchestration_runs": 2,
+      "pull_requests": 4,
+      "push_approvals": 22,
+      "push_executions": 3,
+      "push_intents": 0,
+      "runner_jobs": 1,
+      "task_status": 7,
+      "verification_reports": 11,
+      "workflow_runs": 7
+    },
+    "pullRequests": [
+      {
+        "pr_number": 1,
+        "head_sha": "bb99547a2e8ece86322e9d34054301d8af05fd8b",
+        "state": "open",
+        "title": "fix: filter completed tasks in getAllTasks"
+      },
+      {
+        "pr_number": 2,
+        "head_sha": "7c3cdf8486c47e581614a638339012bd8cc2b196",
+        "state": "open",
+        "title": "bug: allow empty task titles"
+      },
+      {
+        "pr_number": 3,
+        "head_sha": "e665daef5925dea0e669eb5718544653da6f00ff",
+        "state": "open",
+        "title": "refactor: simplify task update assignment"
+      },
+      {
+        "pr_number": 4,
+        "head_sha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+        "state": "open",
+        "title": "refactor: streamline field presence checks in updateTask"
+      }
+    ],
+    "runnerJobs": [
+      {
+        "id": 1,
+        "job_key": "pr_fix_workflow:4:1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+        "job_type": "pr_fix_workflow",
+        "pr_number": 4,
+        "head_sha": "1f8da9cd18b44ba255ab736ddd806722eaa39fb3",
+        "status": "succeeded",
+        "outcome": "stopped_at_approval",
+        "attempts": 2,
+        "max_attempts": 2,
+        "available_at": "2026-12-22T07:15:23.693Z",
+        "last_error": null,
+        "omega_run_id": "workflow_run_cdd24baf-c4d3-4317-856f-7a34a93b5d6d",
+        "workspace_id": "pr-4-f0-2026-12-22T07-20-46-816Z-91a08de4",
+        "claimed_by": "pr-nightwatch-21743-29b9b184-ba50-4018-8919-d35083312ba1",
+        "claimed_at": "2026-12-22T07:20:31.211Z",
+        "lease_expires_at": "2026-12-22T08:05:31.211Z",
+        "created_at": "2026-12-22T07:14:21.820Z",
+        "updated_at": "2026-12-22T07:21:10.676Z",
+        "completed_at": "2026-12-22T07:21:10.676Z"
+      }
+    ],
+    "pushApprovalDecisions": [
+      {
+        "decision": "approved",
+        "n": 22
+      }
+    ],
+    "pushIntents": [],
+    "pushExecutions": [
+      {
+        "id": 1,
+        "pr_number": 1,
+        "autonomous": 0,
+        "status": "pushed",
+        "created_at": "2026-12-19T21:07:22.689Z"
+      },
+      {
+        "id": 2,
+        "pr_number": 2,
+        "autonomous": 0,
+        "status": "pushed",
+        "created_at": "2026-12-19T21:31:45.809Z"
+      },
+      {
+        "id": 3,
+        "pr_number": 3,
+        "autonomous": 0,
+        "status": "pushed",
+        "created_at": "2026-12-19T21:45:55.943Z"
+      }
+    ],
+    "orchestrationRuns": [
+      {
+        "id": 1,
+        "pr_number": 4,
+        "status": "failed",
+        "omega_status": "failed",
+        "current_stage": "pr_monitor",
+        "approval_decision": null,
+        "omega_run_id": "workflow_run_ad2cc28b-04d8-4368-b11a-01865a4b727c",
+        "reconciliation_count": 0,
+        "started_at": "2026-12-22T07:14:23.589Z",
+        "last_transition_at": "2026-12-22T07:14:23.692Z"
+      },
+      {
+        "id": 2,
+        "pr_number": 4,
+        "status": "waiting_approval",
+        "omega_status": "waiting",
+        "current_stage": "push_approval",
+        "approval_decision": null,
+        "omega_run_id": "workflow_run_cdd24baf-c4d3-4317-856f-7a34a93b5d6d",
+        "reconciliation_count": 0,
+        "started_at": "2026-12-22T07:20:32.975Z",
+        "last_transition_at": "2026-12-22T07:21:10.671Z"
+      }
+    ],
+    "orchestrationRunEvents": [
+      {
+        "id": 4,
+        "event_type": "workflow_started",
+        "stage": null,
+        "from_status": null,
+        "to_status": "queued",
+        "message": "Workflow queued before execution",
+        "created_at": "2026-12-22T07:20:32.975Z"
+      },
+      {
+        "id": 5,
+        "event_type": "stage_completed",
+        "stage": "input",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage input completed",
+        "created_at": "2026-12-22T07:21:10.671Z"
+      },
+      {
+        "id": 6,
+        "event_type": "stage_completed",
+        "stage": "pr_monitor",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage pr_monitor completed",
+        "created_at": "2026-12-22T07:21:10.672Z"
+      },
+      {
+        "id": 7,
+        "event_type": "stage_completed",
+        "stage": "failure_investigator",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage failure_investigator completed",
+        "created_at": "2026-12-22T07:21:10.672Z"
+      },
+      {
+        "id": 8,
+        "event_type": "stage_completed",
+        "stage": "check_findings",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage check_findings completed",
+        "created_at": "2026-12-22T07:21:10.672Z"
+      },
+      {
+        "id": 9,
+        "event_type": "stage_completed",
+        "stage": "coding_worker",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage coding_worker completed",
+        "created_at": "2026-12-22T07:21:10.672Z"
+      },
+      {
+        "id": 10,
+        "event_type": "stage_completed",
+        "stage": "check_workspace",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage check_workspace completed",
+        "created_at": "2026-12-22T07:21:10.672Z"
+      },
+      {
+        "id": 11,
+        "event_type": "stage_completed",
+        "stage": "verification",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage verification completed",
+        "created_at": "2026-12-22T07:21:10.673Z"
+      },
+      {
+        "id": 12,
+        "event_type": "stage_completed",
+        "stage": "sonarqube_gate",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage sonarqube_gate completed",
+        "created_at": "2026-12-22T07:21:10.673Z"
+      },
+      {
+        "id": 13,
+        "event_type": "stage_completed",
+        "stage": "check_sonarqube_gate",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage check_sonarqube_gate completed",
+        "created_at": "2026-12-22T07:21:10.673Z"
+      },
+      {
+        "id": 14,
+        "event_type": "stage_completed",
+        "stage": "check_verification",
+        "from_status": "running",
+        "to_status": null,
+        "message": "Stage check_verification completed",
+        "created_at": "2026-12-22T07:21:10.673Z"
+      },
+      {
+        "id": 15,
+        "event_type": "approval_requested",
+        "stage": "push_approval",
+        "from_status": "running",
+        "to_status": "waiting_approval",
+        "message": "Human approval required before push",
+        "created_at": "2026-12-22T07:21:10.671Z"
+      }
+    ],
+    "reconciliationLeases": []
+  },
+  "preservedFiles": {
+    "data/pr_nightwatch.db": {
+      "bytes": 491520,
+      "sha256": "ee9bfab745383d41f09d9a505de5d16cbfd15915988b04a252bd29667b511c05",
+      "copy": "artifacts/six-hour-run/final/pr_nightwatch.db.final-copy"
+    },
+    "data/pr_nightwatch.db-wal": {
+      "bytes": 164832,
+      "sha256": "49a34bc722fb6e8c1127f056c6c612c7b6ab85b01548c8dea76ddf436647fd05",
+      "copy": "artifacts/six-hour-run/final/pr_nightwatch.db-wal.final-copy"
+    },
+    "data/pr_nightwatch.db-shm": {
+      "bytes": 32768,
+      "sha256": "9541933f5bd52720369ae8d73aadf6aa96ae5bcf99188739df7be086b76a2c3e",
+      "copy": "artifacts/six-hour-run/final/pr_nightwatch.db-shm.final-copy"
+    },
+    "data/logs/runner.jsonl": {
+      "bytes": 127761,
+      "sha256": "cdbce43c720171212a19277ec753a4f553af85c140762a3ebcf7fd545d27eb58",
+      "copy": "artifacts/six-hour-run/final/runner.jsonl.final-copy"
+    },
+    ".omega/workflow-runs.json": {
+      "bytes": 8498909,
+      "sha256": "d21e4bdf4b66238b14ee31c80b59125f2472d945cbf90ab28f8509c547e67870",
+      "copy": "artifacts/six-hour-run/final/workflow-runs.json.final-copy"
+    }
+  },
+  "runnerLogEventCounts": null
+}

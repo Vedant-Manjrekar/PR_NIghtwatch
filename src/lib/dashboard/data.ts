@@ -634,13 +634,22 @@ export interface RecentApprovalDecision {
   runStatus: OrchestrationRunStatus | null;
 }
 
-export function getRecentApprovalDecisions(limit = 10): RecentApprovalDecision[] {
-  const rows = db()
+const APPROVAL_DECISION_ORDER_BY = `
+  CASE WHEN julianday(a.decided_at) IS NULL THEN 1 ELSE 0 END ASC,
+  julianday(a.decided_at) DESC,
+  a.decided_at DESC,
+  a.id DESC`;
+
+export function getRecentApprovalDecisions(
+  limit = 10,
+  database: Database.Database = db()
+): RecentApprovalDecision[] {
+  const rows = database
     .prepare(
       `SELECT a.*, r.status AS run_status
        FROM push_approvals a
        LEFT JOIN orchestration_runs r ON r.omega_run_id = a.omega_run_id
-       ORDER BY a.id DESC
+       ORDER BY ${APPROVAL_DECISION_ORDER_BY}
        LIMIT @limit`
     )
     .all({ limit }) as Array<Record<string, unknown>>;
@@ -702,7 +711,7 @@ export function getApprovalDecisionHistory(
        LEFT JOIN push_executions e ON e.id = (
          SELECT MAX(e2.id) FROM push_executions e2 WHERE e2.approval_record_id = a.id
        )
-       ORDER BY a.decided_at DESC, a.id DESC
+       ORDER BY ${APPROVAL_DECISION_ORDER_BY}
        LIMIT @limit`
     )
     .all({ limit }) as Array<Record<string, unknown>>;
@@ -1047,7 +1056,7 @@ function mapPushApprovalRow(row: Record<string, unknown>): PersistedPushApproval
     decision: String(row.decision) as "approved" | "rejected",
     approvedBy: (row.approved_by as string | null) ?? null,
     reason: (row.reason as string | null) ?? null,
-    decidedAt: String(row.decided_at),
+    decidedAt: row.decided_at == null ? "" : String(row.decided_at),
   };
 }
 
