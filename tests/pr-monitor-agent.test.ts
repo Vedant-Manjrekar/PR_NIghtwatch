@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as runPrMonitorRoute } from "@/app/api/agents/pr-monitor/run/route";
 import { closeDb, getDb } from "@/db/client";
 import { runPrMonitorAgent } from "@/lib/agents/pr-monitor";
+import { extractWorkflowApprovalBinding } from "@/lib/agents/github-push/approval-binding";
 import { ConflictError } from "@/lib/errors";
 
 interface MockPrSpec {
@@ -160,18 +161,21 @@ describe("PR Monitor Agent", () => {
       updatedPRs: 0,
     });
     expect(report.pullRequests).toHaveLength(3);
-    expect(report.pullRequests.find((p: { number: number }) => p.number === 1).events).toEqual([
-      "new_pr",
-      "ci_failure",
-    ]);
-    expect(report.pullRequests.find((p: { number: number }) => p.number === 2).events).toEqual([
-      "new_pr",
-      "ci_passing",
-    ]);
-    expect(report.pullRequests.find((p: { number: number }) => p.number === 3).events).toEqual([
-      "new_pr",
-      "ci_pending",
-    ]);
+    const pr1 = report.pullRequests.find((p: { number: number }) => p.number === 1);
+    const pr2 = report.pullRequests.find((p: { number: number }) => p.number === 2);
+    const pr3 = report.pullRequests.find((p: { number: number }) => p.number === 3);
+
+    expect(pr1.events).toEqual(["new_pr", "ci_failure"]);
+    expect(pr1.headBranch).toBe("feat/pr-1");
+    expect(pr1.baseBranch).toBe("main");
+
+    expect(pr2.events).toEqual(["new_pr", "ci_passing"]);
+    expect(pr2.headBranch).toBe("feat/pr-2");
+    expect(pr2.baseBranch).toBe("main");
+
+    expect(pr3.events).toEqual(["new_pr", "ci_pending"]);
+    expect(pr3.headBranch).toBe("feat/pr-3");
+    expect(pr3.baseBranch).toBe("main");
 
     // Ensure Failure Investigator task_status ('pr_analysis') stays 'pending'.
     const db = getDb(dbPath);
@@ -182,6 +186,18 @@ describe("PR Monitor Agent", () => {
       { pr_number: 1, task_type: "pr_analysis", status: "pending" },
       { pr_number: 2, task_type: "pr_analysis", status: "pending" },
       { pr_number: 3, task_type: "pr_analysis", status: "pending" },
+    ]);
+
+    // Branch names should be persisted with PR records (used by approval-safe bindings).
+    const prRows = db
+      .prepare(
+        "SELECT pr_number, head_branch, base_branch FROM pull_requests ORDER BY pr_number"
+      )
+      .all() as Array<{ pr_number: number; head_branch: string; base_branch: string }>;
+    expect(prRows).toEqual([
+      { pr_number: 1, head_branch: "feat/pr-1", base_branch: "main" },
+      { pr_number: 2, head_branch: "feat/pr-2", base_branch: "main" },
+      { pr_number: 3, head_branch: "feat/pr-3", base_branch: "main" },
     ]);
   });
 
@@ -258,9 +274,13 @@ describe("PR Monitor Agent", () => {
 
     const pr1 = cycle3.pullRequests.find((p) => p.number === 1)!;
     expect(pr1.headSha).toBe("sha-1b");
+    expect(pr1.headBranch).toBe("feat/pr-1");
+    expect(pr1.baseBranch).toBe("main");
     expect(pr1.events).toEqual(["head_sha_changed", "ci_passing"]);
 
     const pr2 = cycle3.pullRequests.find((p) => p.number === 2)!;
+    expect(pr2.headBranch).toBe("feat/pr-2");
+    expect(pr2.baseBranch).toBe("main");
     expect(pr2.events).toEqual(["new_pr", "ci_failure"]);
   });
 
@@ -313,5 +333,82 @@ describe("PR Monitor Agent", () => {
 
     const completed = await firstRun;
     expect(completed.status).toBe("completed");
+  });
+
+  it("produces PR monitor output that satisfies approval-binding branch/SHA fields", async () => {
+    vi.stubGlobal(
+      "fetch",
+      buildMockGitHubFetch([
+        {
+          number: 1,
+          title: "Fix filter bug",
+          headSha: "sha-1",
+          checks: [{ id: 101, name: "ci", status: "completed", conclusion: "failure" }],
+        },
+      ])
+    );
+
+    const report = await runPrMonitorAgent();
+    const pr = report.pullRequests[0];
+
+    const binding = extractWorkflowApprovalBinding(
+      [
+        {
+          nodeId: "pr_monitor",
+          status: "succeeded",
+          output: { content: report },
+        },
+        {
+          nodeId: "coding_worker",
+          status: "succeeded",
+          output: {
+            content: {
+              prNumber: 1,
+              workspaceId: "pr-1-f0-ws-123",
+              originalHeadSha: "sha-1",
+              status: "completed",
+            },
+          },
+        },
+        {
+          nodeId: "verification",
+          status: "succeeded",
+          output: {
+            content: {
+              prNumber: 1,
+              workspaceId: "pr-1-f0-ws-123",
+              originalHeadSha: "sha-1",
+              overallStatus: "passed",
+            },
+          },
+        },
+        {
+          nodeId: "sonarqube_gate",
+          status: "succeeded",
+          output: {
+            content: {
+              prNumber: 1,
+              headSha: "sha-1",
+              gateStatus: "passed",
+              passed: true,
+            },
+          },
+        },
+      ],
+      1
+    );
+
+    expect(pr.headBranch).toBe("feat/pr-1");
+    expect(pr.baseBranch).toBe("main");
+    expect(binding).toEqual({
+      ok: true,
+      binding: {
+        prNumber: 1,
+        workspaceId: "pr-1-f0-ws-123",
+        headBranch: "feat/pr-1",
+        baseBranch: "main",
+        headSha: "sha-1",
+      },
+    });
   });
 });

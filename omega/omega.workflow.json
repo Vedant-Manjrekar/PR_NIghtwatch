@@ -1,0 +1,374 @@
+{
+  "id": "pr-nightwatch-orchestration",
+  "name": "PR Nightwatch Agent Orchestration",
+  "description": "Sequential Omega 1.5.0 workflow connecting PR Monitor, Failure Investigator, Coding Worker (Tirion), Verification Agent, SonarQube Quality Gate, human approval gate, and GitHub Push Agent via HTTP tools.",
+  "entryNodeIds": [
+    "input"
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "input",
+      "label": "PR Input",
+      "description": "Accepts { prNumber, findingIndex }."
+    },
+    {
+      "id": "pr_monitor",
+      "kind": "tool",
+      "label": "PR Monitor Agent",
+      "description": "Syncs and inspects the target PR via POST /api/agents/pr-monitor/run.",
+      "config": {
+        "tool": "run_pr_monitor",
+        "input": {
+          "prNumber": "{{input.prNumber}}"
+        }
+      }
+    },
+    {
+      "id": "failure_investigator",
+      "kind": "tool",
+      "label": "Failure Investigator Agent",
+      "description": "Investigates CI failures, code bugs, and security findings via POST /api/agents/failure-investigator/run.",
+      "config": {
+        "tool": "run_failure_investigator",
+        "input": {
+          "prNumber": "{{input.prNumber}}"
+        }
+      }
+    },
+    {
+      "id": "check_findings",
+      "kind": "decision",
+      "label": "Check Actionable Findings",
+      "description": "Proceeds to Coding Worker only when investigation produces at least one finding.",
+      "config": {
+        "inputFrom": "nodes.failure_investigator"
+      }
+    },
+    {
+      "id": "coding_worker",
+      "kind": "tool",
+      "label": "Coding Worker (Tirion)",
+      "description": "Applies minimal fix in an isolated workspace via POST /api/agents/coding-worker/run.",
+      "config": {
+        "tool": "run_coding_worker",
+        "input": {
+          "prNumber": "{{input.prNumber}}",
+          "findingIndex": "{{input.findingIndex}}"
+        }
+      }
+    },
+    {
+      "id": "check_workspace",
+      "kind": "decision",
+      "label": "Check Coding Workspace",
+      "description": "Proceeds to Verification only when Coding Worker completes and returns a workspaceId.",
+      "config": {
+        "inputFrom": "nodes.coding_worker"
+      }
+    },
+    {
+      "id": "verification",
+      "kind": "tool",
+      "label": "Verification Agent",
+      "description": "Runs dependency install, tests, lint, and fix validation via POST /api/agents/verification/run.",
+      "config": {
+        "tool": "run_verification",
+        "input": {
+          "prNumber": "{{input.prNumber}}",
+          "workspaceId": "{{nodes.coding_worker.content.workspaceId}}"
+        }
+      }
+    },
+    {
+      "id": "sonarqube_gate",
+      "kind": "tool",
+      "label": "SonarQube Quality Gate",
+      "description": "Evaluates the SonarCloud / SonarQube Quality Gate check for the current PR head SHA via POST /api/agents/quality-gate/run.",
+      "config": {
+        "tool": "run_sonarqube_gate",
+        "input": {
+          "prNumber": "{{input.prNumber}}",
+          "expectedHeadSha": "{{nodes.pr_monitor.content.pullRequests.0.headSha}}"
+        }
+      }
+    },
+    {
+      "id": "check_sonarqube_gate",
+      "kind": "decision",
+      "label": "Check SonarQube Quality Gate",
+      "description": "Proceeds to verification status check only when the SonarQube Quality Gate passed for the current PR head SHA.",
+      "config": {
+        "inputFrom": "nodes.sonarqube_gate"
+      }
+    },
+    {
+      "id": "check_verification",
+      "kind": "decision",
+      "label": "Check Verification Passed",
+      "description": "Proceeds to human push approval only when Verification Agent overallStatus is 'passed'.",
+      "config": {
+        "inputFrom": "nodes.verification"
+      }
+    },
+    {
+      "id": "push_approval",
+      "kind": "approval",
+      "label": "Human Push Approval",
+      "description": "Pauses workflow for explicit human approval before committing and pushing to the original PR branch.",
+      "config": {
+        "approvalId": "github-push-approval",
+        "required": true,
+        "reason": "Explicit human approval required before pushing verified fix to original PR branch."
+      }
+    },
+    {
+      "id": "github_push",
+      "kind": "tool",
+      "label": "GitHub Push Agent",
+      "description": "Safely commits and pushes verified fix to the original PR source branch via POST /api/agents/github-push/run.",
+      "config": {
+        "tool": "run_github_push",
+        "input": {
+          "prNumber": "{{input.prNumber}}",
+          "workspaceId": "{{nodes.coding_worker.content.workspaceId}}",
+          "approvalId": "github-push-approval"
+        }
+      }
+    },
+    {
+      "id": "final_no_findings",
+      "kind": "output",
+      "label": "Stopped (No Actionable Findings)",
+      "description": "Returns monitor and investigation results when no actionable findings exist.",
+      "config": {
+        "input": {
+          "status": "stopped_no_findings",
+          "prNumber": "{{input.prNumber}}",
+          "monitor": "{{nodes.pr_monitor.content}}",
+          "investigation": "{{nodes.failure_investigator.content}}",
+          "coding": null,
+          "verification": null,
+          "qualityGate": null
+        }
+      }
+    },
+    {
+      "id": "final_no_workspace",
+      "kind": "output",
+      "label": "Stopped (No Workspace)",
+      "description": "Returns results without verification if Coding Worker did not return a workspaceId.",
+      "config": {
+        "input": {
+          "status": "stopped_no_workspace",
+          "prNumber": "{{input.prNumber}}",
+          "monitor": "{{nodes.pr_monitor.content}}",
+          "investigation": "{{nodes.failure_investigator.content}}",
+          "coding": "{{nodes.coding_worker.content}}",
+          "verification": null,
+          "qualityGate": null
+        }
+      }
+    },
+    {
+      "id": "final_blocked_quality_gate",
+      "kind": "output",
+      "label": "Blocked (SonarQube Quality Gate)",
+      "description": "Blocks workflow completion when the SonarQube Quality Gate is failed, pending, missing, unrecognized, or stale.",
+      "config": {
+        "input": {
+          "status": "blocked_quality_gate",
+          "prNumber": "{{input.prNumber}}",
+          "monitor": "{{nodes.pr_monitor.content}}",
+          "investigation": "{{nodes.failure_investigator.content}}",
+          "coding": "{{nodes.coding_worker.content}}",
+          "verification": "{{nodes.verification.content}}",
+          "qualityGate": "{{nodes.sonarqube_gate.content}}",
+          "qualityGateResult": "{{nodes.sonarqube_gate.content.gateStatus}}",
+          "qualityGateReason": "{{nodes.sonarqube_gate.content.reason}}",
+          "push": null
+        }
+      }
+    },
+    {
+      "id": "final_blocked_verification",
+      "kind": "output",
+      "label": "Blocked (Verification Not Passed)",
+      "description": "Blocks push when Verification Agent did not pass.",
+      "config": {
+        "input": {
+          "status": "blocked_verification",
+          "prNumber": "{{input.prNumber}}",
+          "monitor": "{{nodes.pr_monitor.content}}",
+          "investigation": "{{nodes.failure_investigator.content}}",
+          "coding": "{{nodes.coding_worker.content}}",
+          "verification": "{{nodes.verification.content}}",
+          "qualityGate": "{{nodes.sonarqube_gate.content}}",
+          "qualityGateResult": "{{nodes.sonarqube_gate.content.gateStatus}}",
+          "qualityGateReason": "{{nodes.sonarqube_gate.content.reason}}",
+          "push": null
+        }
+      }
+    },
+    {
+      "id": "final",
+      "kind": "output",
+      "label": "Final Verification & Push Result",
+      "description": "Returns combined monitor, investigation, coding, verification, SonarQube Quality Gate, approval, and push results.",
+      "config": {
+        "input": {
+          "status": "completed",
+          "prNumber": "{{input.prNumber}}",
+          "monitor": "{{nodes.pr_monitor.content}}",
+          "investigation": "{{nodes.failure_investigator.content}}",
+          "coding": "{{nodes.coding_worker.content}}",
+          "verification": "{{nodes.verification.content}}",
+          "qualityGate": "{{nodes.sonarqube_gate.content}}",
+          "qualityGateResult": "{{nodes.sonarqube_gate.content.gateStatus}}",
+          "qualityGateReason": "{{nodes.sonarqube_gate.content.reason}}",
+          "approval": "{{nodes.push_approval}}",
+          "push": "{{nodes.github_push.content}}"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "input-to-monitor",
+      "source": "input",
+      "target": "pr_monitor",
+      "kind": "next"
+    },
+    {
+      "id": "monitor-to-investigator",
+      "source": "pr_monitor",
+      "target": "failure_investigator",
+      "kind": "next"
+    },
+    {
+      "id": "investigator-to-check-findings",
+      "source": "failure_investigator",
+      "target": "check_findings",
+      "kind": "next"
+    },
+    {
+      "id": "check-findings-to-coding",
+      "source": "check_findings",
+      "target": "coding_worker",
+      "kind": "branch",
+      "condition": {
+        "path": "output.content.investigation.findings.0",
+        "exists": true
+      }
+    },
+    {
+      "id": "check-findings-fallback",
+      "source": "check_findings",
+      "target": "final_no_findings",
+      "kind": "fallback"
+    },
+    {
+      "id": "coding-to-check-workspace",
+      "source": "coding_worker",
+      "target": "check_workspace",
+      "kind": "next"
+    },
+    {
+      "id": "check-workspace-to-verification",
+      "source": "check_workspace",
+      "target": "verification",
+      "kind": "branch",
+      "condition": {
+        "all": [
+          {
+            "path": "output.content.status",
+            "equals": "completed"
+          },
+          {
+            "path": "output.content.workspaceId",
+            "exists": true
+          },
+          {
+            "path": "output.content.workspaceId",
+            "truthy": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-workspace-fallback",
+      "source": "check_workspace",
+      "target": "final_no_workspace",
+      "kind": "fallback"
+    },
+    {
+      "id": "verification-to-sonarqube-gate",
+      "source": "verification",
+      "target": "sonarqube_gate",
+      "kind": "next"
+    },
+    {
+      "id": "sonarqube-gate-to-check",
+      "source": "sonarqube_gate",
+      "target": "check_sonarqube_gate",
+      "kind": "next"
+    },
+    {
+      "id": "check-sonarqube-gate-to-check-verification",
+      "source": "check_sonarqube_gate",
+      "target": "check_verification",
+      "kind": "branch",
+      "condition": {
+        "all": [
+          {
+            "path": "output.content.passed",
+            "equals": true
+          },
+          {
+            "path": "output.content.gateStatus",
+            "equals": "passed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-sonarqube-gate-fallback",
+      "source": "check_sonarqube_gate",
+      "target": "final_blocked_quality_gate",
+      "kind": "fallback"
+    },
+    {
+      "id": "check-verification-to-approval",
+      "source": "check_verification",
+      "target": "push_approval",
+      "kind": "branch",
+      "condition": {
+        "path": "output.content.overallStatus",
+        "equals": "passed"
+      }
+    },
+    {
+      "id": "check-verification-fallback",
+      "source": "check_verification",
+      "target": "final_blocked_verification",
+      "kind": "fallback"
+    },
+    {
+      "id": "approval-to-github-push",
+      "source": "push_approval",
+      "target": "github_push",
+      "kind": "next"
+    },
+    {
+      "id": "github-push-to-final",
+      "source": "github_push",
+      "target": "final",
+      "kind": "next"
+    }
+  ],
+  "metadata": {
+    "source": "pr-nightwatch",
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "workflow"
+  }
+}

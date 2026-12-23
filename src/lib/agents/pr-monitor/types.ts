@@ -19,6 +19,8 @@ export interface PrMonitorPrReport {
   title: string;
   overallStatus: NormalizedCiStatus | "none";
   headSha: string;
+  headBranch: string;
+  baseBranch: string;
   events: PrMonitorEvent[];
 }
 

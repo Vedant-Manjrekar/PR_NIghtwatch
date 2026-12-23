@@ -206,6 +206,8 @@ export class PrMonitorAgent {
           title: pr.title,
           overallStatus,
           headSha: pr.headSha,
+          headBranch: pr.headBranch,
+          baseBranch: pr.baseBranch,
           events,
         });
       }

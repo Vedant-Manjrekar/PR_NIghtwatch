@@ -4,7 +4,7 @@ import { CiChecksRepository } from "@/db/repositories/ci-checks";
 import { PullRequestsRepository } from "@/db/repositories/pull-requests";
 import { TaskStatusRepository } from "@/db/repositories/task-status";
 import { WorkflowRunsRepository } from "@/db/repositories/workflow-runs";
-import { normalizeGitHubStatus } from "@/lib/ci-status";
+import { classifyCheckKind, normalizeGitHubStatus } from "@/lib/ci-status";
 import type { GitHubClient } from "@/services/github-client";
 import { WorkflowLogsService } from "@/services/workflow-logs-service";
 import type { PullRequestRecord } from "@/types/domain";
@@ -79,20 +79,30 @@ export class SyncService {
       this.checksRepo.replaceForPrCommit(
         ghPr.number,
         ghPr.head.sha,
-        checkRuns.map((check) => ({
-          prNumber: ghPr.number,
-          githubCheckId: check.id,
-          headSha: check.head_sha || ghPr.head.sha,
-          name: check.name,
-          appName: check.app?.name ?? null,
-          status: check.status,
-          conclusion: check.conclusion ?? null,
-          normalizedStatus: normalizeGitHubStatus(check.status, check.conclusion),
-          detailsUrl: check.details_url ?? null,
-          startedAt: check.started_at ?? null,
-          completedAt: check.completed_at ?? null,
-          syncedAt,
-        }))
+        checkRuns.map((check) => {
+          const appName = check.app?.name ?? null;
+          const appSlug = check.app?.slug ?? null;
+          return {
+            prNumber: ghPr.number,
+            githubCheckId: check.id,
+            headSha: check.head_sha || ghPr.head.sha,
+            name: check.name,
+            appName,
+            appSlug,
+            checkKind: classifyCheckKind({
+              name: check.name,
+              appName,
+              appSlug,
+            }),
+            status: check.status,
+            conclusion: check.conclusion ?? null,
+            normalizedStatus: normalizeGitHubStatus(check.status, check.conclusion),
+            detailsUrl: check.details_url ?? null,
+            startedAt: check.started_at ?? null,
+            completedAt: check.completed_at ?? null,
+            syncedAt,
+          };
+        })
       );
 
       this.workflowRunsRepo.upsertMany(

@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import type { CiCheckRecord, NormalizedCiStatus } from "@/types/domain";
+import type { CiCheckKind, CiCheckRecord, NormalizedCiStatus } from "@/types/domain";
 
 interface CiCheckRow {
   id: number;
@@ -8,6 +8,8 @@ interface CiCheckRow {
   head_sha: string;
   name: string;
   app_name: string | null;
+  app_slug: string | null;
+  check_kind: CiCheckKind;
   status: string;
   conclusion: string | null;
   normalized_status: NormalizedCiStatus;
@@ -23,6 +25,8 @@ export interface UpsertCiCheckInput {
   headSha: string;
   name: string;
   appName: string | null;
+  appSlug?: string | null;
+  checkKind?: CiCheckKind;
   status: string;
   conclusion: string | null;
   normalizedStatus: NormalizedCiStatus;
@@ -40,6 +44,8 @@ function mapRow(row: CiCheckRow): CiCheckRecord {
     headSha: row.head_sha,
     name: row.name,
     appName: row.app_name,
+    appSlug: row.app_slug ?? null,
+    checkKind: row.check_kind ?? "ci",
     status: row.status,
     conclusion: row.conclusion,
     normalizedStatus: row.normalized_status,
@@ -89,7 +95,9 @@ export class CiChecksRepository {
   }
 
   replaceForPrCommit(prNumber: number, headSha: string, checks: UpsertCiCheckInput[]): void {
-    this.db.prepare("DELETE FROM ci_checks WHERE pr_number = ?").run(prNumber);
+    this.db
+      .prepare("DELETE FROM ci_checks WHERE pr_number = ? AND head_sha = ?")
+      .run(prNumber, headSha);
 
     if (checks.length === 0) {
       return;
@@ -97,11 +105,11 @@ export class CiChecksRepository {
 
     const insertStmt = this.db.prepare(
       `INSERT INTO ci_checks (
-        pr_number, github_check_id, head_sha, name, app_name,
+        pr_number, github_check_id, head_sha, name, app_name, app_slug, check_kind,
         status, conclusion, normalized_status, details_url,
         started_at, completed_at, synced_at
       ) VALUES (
-        @prNumber, @githubCheckId, @headSha, @name, @appName,
+        @prNumber, @githubCheckId, @headSha, @name, @appName, @appSlug, @checkKind,
         @status, @conclusion, @normalizedStatus, @detailsUrl,
         @startedAt, @completedAt, @syncedAt
       )
@@ -109,6 +117,8 @@ export class CiChecksRepository {
         head_sha = excluded.head_sha,
         name = excluded.name,
         app_name = excluded.app_name,
+        app_slug = excluded.app_slug,
+        check_kind = excluded.check_kind,
         status = excluded.status,
         conclusion = excluded.conclusion,
         normalized_status = excluded.normalized_status,
@@ -121,8 +131,10 @@ export class CiChecksRepository {
     for (const check of checks) {
       insertStmt.run({
         ...check,
+        appSlug: check.appSlug ?? null,
+        checkKind: check.checkKind ?? "ci",
         prNumber,
-        headSha,
+        headSha: check.headSha || headSha,
       });
     }
   }

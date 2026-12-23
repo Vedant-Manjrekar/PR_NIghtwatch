@@ -20,6 +20,62 @@ export const failureInvestigatorRunBodySchema = z
   })
   .strict();
 
+export const codingWorkerRunBodySchema = z
+  .object({
+    prNumber: z.number().int().positive(),
+    findingIndex: z.number().int().min(0).default(0),
+  })
+  .strict();
+
+export const verificationRunBodySchema = z
+  .object({
+    prNumber: z.number().int().positive(),
+    workspaceId: z
+      .string()
+      .trim()
+      .min(1)
+      .max(128)
+      .regex(
+        /^[a-zA-Z0-9._-]+$/,
+        "workspaceId may only contain letters, numbers, '.', '_' and '-'"
+      ),
+  })
+  .strict();
+
+export const qualityGateRunBodySchema = z
+  .object({
+    prNumber: z.number().int().positive(),
+    expectedHeadSha: z.string().trim().min(1).max(64).optional(),
+    refresh: z.boolean().optional().default(false),
+  })
+  .strict();
+
+export const githubPushRunBodySchema = z
+  .object({
+    prNumber: z.number().int().positive(),
+    workspaceId: z
+      .string()
+      .trim()
+      .min(1)
+      .max(128)
+      .regex(
+        /^[a-zA-Z0-9._-]+$/,
+        "workspaceId may only contain letters, numbers, '.', '_' and '-'"
+      ),
+    omegaRunId: z.string().trim().min(1).max(128).optional(),
+    approvalId: z.string().trim().min(1).max(128).optional(),
+    commitMessage: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict();
+
+export const approvalDecisionBodySchema = z
+  .object({
+    runId: z.string().trim().min(1).max(128),
+    decision: z.enum(["approved", "rejected"]),
+    reason: z.string().trim().max(2000).optional(),
+  })
+  .strict();
+
 export const listPrsQuerySchema = z.object({
   state: z.enum(["open", "closed", "all"]).default("open"),
   ciStatus: z.enum(["passing", "failing", "pending", "neutral", "none"]).optional(),

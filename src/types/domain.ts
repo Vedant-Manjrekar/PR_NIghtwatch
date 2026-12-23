@@ -1,4 +1,38 @@
+import type { PersistedOrchestrationRun } from "@/db/repositories/orchestration-runs";
+import type {
+  PersistedPushApproval,
+  PersistedPushExecution,
+} from "@/db/repositories/push-records";
+import type {
+  ResolvedSonarQubeEvidence,
+  ResolvedVerificationEvidence,
+} from "@/lib/pr-evidence";
+
 export type NormalizedCiStatus = "passing" | "failing" | "pending" | "neutral";
+
+export type CiCheckKind = "ci" | "sonarqube";
+
+export type QualityGateStatus =
+  | "passed"
+  | "failed"
+  | "pending"
+  | "missing"
+  | "unrecognized"
+  | "stale";
+
+export interface QualityGateEvaluation {
+  status: QualityGateStatus;
+  passed: boolean;
+  reason: string;
+  prNumber: number;
+  headSha: string;
+  checkName: string | null;
+  appName: string | null;
+  appSlug: string | null;
+  checkStatus: string | null;
+  conclusion: string | null;
+  detailsUrl: string | null;
+}
 
 export type LogsFetchStatus =
   | "not_fetched"
@@ -41,6 +75,8 @@ export interface CiCheckRecord {
   headSha: string;
   name: string;
   appName: string | null;
+  appSlug: string | null;
+  checkKind: CiCheckKind;
   status: string;
   conclusion: string | null;
   normalizedStatus: NormalizedCiStatus;
@@ -118,4 +154,10 @@ export interface PullRequestDetail extends PullRequestRecord {
   ciChecks: CiCheckRecord[];
   workflowRuns: WorkflowRunRecord[];
   taskStatuses: TaskStatusRecord[];
+  latestVerification?: ResolvedVerificationEvidence | null;
+  qualityGate?: ResolvedSonarQubeEvidence | null;
+  currentHeadQualityGate?: QualityGateEvaluation | null;
+  orchestrationRuns?: PersistedOrchestrationRun[];
+  pushApprovals?: PersistedPushApproval[];
+  pushExecutions?: PersistedPushExecution[];
 }

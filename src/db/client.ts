@@ -22,6 +22,7 @@ export function createDatabase(dbPath: string): Database.Database {
   if (dbPath !== ":memory:") {
     db.pragma("journal_mode = WAL");
   }
+  db.pragma("busy_timeout = 5000");
   db.pragma("foreign_keys = ON");
   initializeSchema(db);
   return db;

@@ -37,6 +37,12 @@ export class ConflictError extends AppError {
   }
 }
 
+export class ForbiddenError extends AppError {
+  constructor(message: string, code = "FORBIDDEN", details?: unknown) {
+    super(message, 403, code, details);
+  }
+}
+
 export class ProviderNotConfiguredError extends AppError {
   constructor(message: string, details?: unknown) {
     super(message, 503, "AI_PROVIDER_NOT_CONFIGURED", details);
@@ -46,6 +52,29 @@ export class ProviderNotConfiguredError extends AppError {
 export class ProviderExecutionError extends AppError {
   constructor(message: string, details?: unknown) {
     super(message, 502, "AI_PROVIDER_ERROR", details);
+  }
+}
+
+export class StaleFindingError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(message, 409, "STALE_FINDING", details);
+  }
+}
+
+export class WorkerUnavailableError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(message, 503, "WORKER_UNAVAILABLE", details);
+  }
+}
+
+export class WorkerExecutionError extends AppError {
+  constructor(
+    message: string,
+    statusCode = 502,
+    code = "WORKER_EXECUTION_ERROR",
+    details?: unknown
+  ) {
+    super(message, statusCode, code, details);
   }
 }
 

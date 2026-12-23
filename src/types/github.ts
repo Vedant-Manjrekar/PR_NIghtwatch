@@ -8,6 +8,9 @@ export interface GitHubBranchRef {
   ref: string;
   sha: string;
   label?: string;
+  repo?: {
+    full_name?: string;
+  } | null;
 }
 
 export interface GitHubPullRequest {

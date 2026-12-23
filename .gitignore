@@ -11,6 +11,7 @@ out/
 
 # SQLite database files
 data/
+.omega/
 *.db
 *.db-shm
 *.db-wal

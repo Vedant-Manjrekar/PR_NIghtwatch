@@ -1,6 +1,7 @@
 import type Database from "better-sqlite3";
 import { loadConfig, type AppConfig } from "@/config/env";
 import { getDb } from "@/db/client";
+import { InvestigationsRepository } from "@/db/repositories/investigations";
 import { TaskStatusRepository } from "@/db/repositories/task-status";
 import { ProviderExecutionError, ValidationError } from "@/lib/errors";
 import { GitHubClient } from "@/services/github-client";
@@ -26,6 +27,7 @@ export class FailureInvestigatorAgent {
   private readonly prService: PullRequestService;
   private readonly logsService: WorkflowLogsService;
   private readonly taskStatusRepo: TaskStatusRepository;
+  private readonly investigationsRepo: InvestigationsRepository;
   private readonly explicitProvider?: FailureAnalysisProvider;
 
   constructor(deps: FailureInvestigatorDependencies = {}) {
@@ -39,6 +41,7 @@ export class FailureInvestigatorAgent {
       deps.logsService ??
       new WorkflowLogsService(this.db, this.githubClient, this.config);
     this.taskStatusRepo = new TaskStatusRepository(this.db);
+    this.investigationsRepo = new InvestigationsRepository(this.db);
     this.explicitProvider = deps.analysisProvider;
   }
 
@@ -82,16 +85,7 @@ export class FailureInvestigatorAgent {
       }
 
       const investigation = parsed.data;
-
-      this.taskStatusRepo.upsertStatus({
-        prNumber: options.prNumber,
-        taskType: "pr_analysis",
-        status: "completed",
-        summary: investigation.rootCause,
-        errorMessage: null,
-      });
-
-      return {
+      const report: FailureInvestigatorReport = {
         agent: "failure-investigator",
         status: "completed",
         prNumber: options.prNumber,
@@ -109,6 +103,18 @@ export class FailureInvestigatorAgent {
         investigation,
         timestamp: new Date().toISOString(),
       };
+
+      this.investigationsRepo.saveReport(report, evidence.pullRequest.headSha);
+
+      this.taskStatusRepo.upsertStatus({
+        prNumber: options.prNumber,
+        taskType: "pr_analysis",
+        status: "completed",
+        summary: investigation.rootCause,
+        errorMessage: null,
+      });
+
+      return report;
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Failure investigation failed";
